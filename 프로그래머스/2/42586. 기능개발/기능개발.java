@@ -1,43 +1,41 @@
 import java.util.*;
 
-class Solution {
+class Solution {    
     public int[] solution(int[] progresses, int[] speeds) {
         Queue<Integer> q = new LinkedList<>();
+        List<Integer> answer = new ArrayList<>();
         
         for(int i=0; i<progresses.length; i++) {
-            int left = 100 - progresses[i];
-            if(left % speeds[i] == 0) {
-                left /= speeds[i];
-            } else {
-                left = left / speeds[i] + 1;
-            }
-            q.offer(left);
+            int days = (100 - progresses[i]) / speeds[i];
+            if((100 - progresses[i]) % speeds[i] > 0) days++;
+            q.add(days);
         }
         
-        ArrayList<Integer> answerList = new ArrayList<>();
+        // 7, 3, 9
         
-        // 최초
         int prev = q.poll();
-        int cnt = 1;
+        int funs = 1;
         
         while(!q.isEmpty()) {
-            if(prev >= q.peek()) {
-                q.poll();
-                cnt++;
+            int now = q.poll();
+            if(now <= prev) {
+                funs++;
+                continue;
             }
             else {
-                answerList.add(cnt);
-                prev = q.poll();
-                cnt = 1;
+                answer.add(funs);
+                prev = now;
+                funs = 1;
             }
         }
-        answerList.add(cnt);
         
-        int[] answer = new int[answerList.size()];
-        for(int i=0; i<answerList.size(); i++) {
-            answer[i] = answerList.get(i);
+        answer.add(funs);
+        
+        int[] ans = new int[answer.size()];
+        for(int i=0; i<answer.size(); i++) {
+            ans[i] = answer.get(i);
         }
         
-        return answer;
+        return ans;
     }
 }
